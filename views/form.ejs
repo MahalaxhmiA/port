@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Mahalakshmi A</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="/" class="logo">Mahalakshmi.</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#about" class="nav-link">About</a>
+        <a href="/#projects" class="nav-link">Projects</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" style="min-height: 80vh;">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-desc">Have a project in mind or just want to say hi?</p>
+      </div>
+
+      <div class="fade-in delay-100" style="max-width: 600px; margin: 0 auto;">
+        <form method="POST" action="/contact" class="card" style="padding: 40px;">
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; color: var(--text-secondary);">Name</label>
+            <input type="text" name="name" placeholder="John Doe" required
+              style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: white;">
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; color: var(--text-secondary);">Email</label>
+            <input type="email" name="email" placeholder="john@example.com" required
+              style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: white;">
+          </div>
+
+          <div style="margin-bottom: 30px;">
+            <label style="display: block; margin-bottom: 8px; color: var(--text-secondary);">Message</label>
+            <textarea name="message" rows="5" placeholder="Your message..."
+              style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: white;"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; border: none;">
+            Send Message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Mahalakshmi A. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
