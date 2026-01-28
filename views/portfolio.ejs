@@ -155,32 +155,45 @@
       </div>
 
       <div class="grid grid-3">
-        <!-- Project 1 -->
-        <div class="card project-card fade-in delay-100">
-          <h3 class="project-title">CPU Cooler (IoT)</h3>
-          <p class="project-desc">
-            Real-time CPU temperature monitoring and control system using IoT sensors and automated cooling logic.
-          </p>
-
-        </div>
-
-        <!-- Project 2 -->
-        <div class="card project-card fade-in delay-200">
-          <h3 class="project-title">QuickStart</h3>
-          <p class="project-desc">
-            A modern ride-sharing mobile app UI designed using Figma with a focus on user accessibility.
-          </p>
-
-        </div>
-
-        <!-- Project 3 -->
-        <div class="card project-card fade-in delay-300">
-          <h3 class="project-title">Ad Investment Analyzer</h3>
-          <p class="project-desc">
-            Flask-based analytics web application for making data-driven business decisions on ad spend.
-          </p>
-
-        </div>
+        <% if (typeof projects !=='undefined' && projects.length> 0) { %>
+          <% projects.forEach((project, index)=> { %>
+            <div class="card project-card fade-in delay-<%= ((index % 3) + 1) * 100 %>">
+              <h3 class="project-title">
+                <%= project.name %>
+              </h3>
+              <p class="project-desc">
+                <%= project.description ? project.description : "No description available." %>
+              </p>
+              <div class="project-links">
+                <a href="<%= project.html_url %>" target="_blank"><i class="fab fa-github"></i> Code</a>
+                <% if (project.homepage) { %>
+                  <a href="<%= project.homepage %>" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+                  <% } %>
+              </div>
+            </div>
+            <% }); %>
+              <% } else { %>
+                <!-- Fallback Static Projects -->
+                <div class="card project-card fade-in delay-100">
+                  <h3 class="project-title">CPU Cooler (IoT)</h3>
+                  <p class="project-desc">
+                    Real-time CPU temperature monitoring and control system using IoT sensors and automated cooling
+                    logic.
+                  </p>
+                </div>
+                <div class="card project-card fade-in delay-200">
+                  <h3 class="project-title">QuickStart</h3>
+                  <p class="project-desc">
+                    A modern ride-sharing mobile app UI designed using Figma with a focus on user accessibility.
+                  </p>
+                </div>
+                <div class="card project-card fade-in delay-300">
+                  <h3 class="project-title">Ad Investment Analyzer</h3>
+                  <p class="project-desc">
+                    Flask-based analytics web application for making data-driven business decisions on ad spend.
+                  </p>
+                </div>
+                <% } %>
       </div>
     </div>
   </section>

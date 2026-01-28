@@ -8,8 +8,17 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/", (req, res) => {
-  res.render("portfolio");
+const axios = require("axios");
+
+app.get("/", async (req, res) => {
+  try {
+    const response = await axios.get("https://api.github.com/users/MahalaxhmiA/repos?sort=updated&per_page=6");
+    const projects = response.data;
+    res.render("portfolio", { projects });
+  } catch (error) {
+    console.error("Error fetching GitHub repos:", error);
+    res.render("portfolio", { projects: [] });
+  }
 });
 
 app.get("/contact", (req, res) => {
